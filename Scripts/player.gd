@@ -10,7 +10,7 @@ var curr_speed = MOVE_SPEED
 var recoil_timer = 0.0
 var recoil_cooldown = 0.2
 
-var move_dir
+var move_dir = Vector2.RIGHT
 
 func _physics_process(delta: float) -> void:
 	recoil_timer -= delta

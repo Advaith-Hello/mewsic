@@ -8,7 +8,7 @@ const BOB_SPEED = 10.0
 
 var my_bob_offset
 
-@onready var sprite = $Icon
+@onready var sprite = $AnimatedSprite2D
 
 var max_angle_offset: float = 45.0 
 var wander_time: float = 0.5
@@ -46,6 +46,8 @@ func _physics_process(delta: float) -> void:
 		timer = wander_time
 		
 	currDirection = currDirection.slerp(targetDirection, turn_speed * delta)
+	
+	sprite.flip_h = (currDirection.x >= 0.0) == (currDirection.y > 0.0)
 	
 	velocity = currDirection * SPEED
 	move_and_slide()
