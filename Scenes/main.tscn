@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://oansalal8ap"]
 
+[ext_resource type="PackedScene" uid="uid://biqxow4gfj3rc" path="res://Scenes/tiles.tscn" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://cctdxib07nvts" path="res://Scenes/player.tscn" id="1_bo1nx"]
 [ext_resource type="Script" uid="uid://ckf5es1nf8lfa" path="res://Scripts/spawner.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://cawdukjntulfg" path="res://Scripts/tiles.gd" id="2_jjvhh"]
 
 [node name="Node2D" type="Node2D" unique_id=544758486]
+
+[node name="Tiles" parent="." unique_id=968890481 instance=ExtResource("1_8gbba")]
+scale = Vector2(24, 24)
+script = ExtResource("2_jjvhh")
+metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1490714816 instance=ExtResource("1_bo1nx")]
 scale = Vector2(5, 5)

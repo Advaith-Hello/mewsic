@@ -26,10 +26,10 @@ var timer: float = 0.0
 var up_timer: float = 0.0
 
 func _ready() -> void:
-	newDirection()
-	currDirection = targetDirection
 	my_bob_offset = randf_range(-PI, PI)
 	my_stand_dist = randf_range(DISTANCE_MIN, DISTANCE_MAX)
+	newDirection()
+	currDirection = targetDirection
 
 func newDirection() -> void:
 	var go_to_location = (Globals.player_pos + my_stand_dist * 
@@ -43,22 +43,23 @@ func newDirection() -> void:
 	realTargetDirection = direction
 
 func die():
-	$CPUParticles2D.emitting = true
-	$CPUParticles2D.reparent(get_parent())
-	queue_free()
+	if not is_queued_for_deletion():
+		$CPUParticles2D.emitting = true
+		$CPUParticles2D.reparent(get_parent())
+		queue_free()
 
 func _process(delta: float) -> void:
 	up_timer += delta
 	sprite.scale.x = 8.0 * (1.0 + (LR_BOB *  sin(BOB_SPEED * (up_timer + my_bob_offset))))
 	sprite.scale.y = 8.0 * (1.0 + (UD_BOB * -sin(BOB_SPEED * (up_timer + my_bob_offset))))
 
-func set_anim(dir: Vector2, open: bool):
-	sprite.flip_h = dir.x > 0.0
-	if dir.y < 0.0:
-		if open: sprite.play("open_bottom")
+func set_anim(dir: Vector2):
+	sprite.flip_h = (dir.x < 0.0) == (dir.y < 0.0)
+	if dir.y > 0.0:
+		if at_spot: sprite.play("open_bottom")
 		else: sprite.play("move_bottom")
 	else:
-		if open: sprite.play("open_top")
+		if at_spot: sprite.play("open_top")
 		else: sprite.play("move_top")
 
 func _physics_process(delta: float) -> void:
@@ -74,20 +75,16 @@ func _physics_process(delta: float) -> void:
 		timer = wander_time
 	if at_spot:
 		attack()
-		sprite.play("open")
-	else:
-		sprite.play("move_top")
 	
 	currDirection = currDirection.slerp(targetDirection, turn_speed * delta)
 	var realCurrDirection = currDirection.slerp(
 		realTargetDirection, turn_speed * delta)
 	
 	if not at_spot:
-		sprite.flip_h = ((realCurrDirection.x > 0.0) == 
-			(realCurrDirection.y > 0.0))
+		set_anim(realCurrDirection)
 	else:
 		var player_dir = Globals.player_pos.direction_to(global_position)
-		sprite.flip_h = (player_dir.x > 0.0) == (player_dir.y > 0.0)
+		set_anim(player_dir)
 		
 	
 	if not at_spot:

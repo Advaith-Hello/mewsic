@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpy7rfqpspnt7"
-path="res://.godot/imported/Tile.png-d29c0edd8b44896fbe5e0b50e03f0435.ctex"
+uid="uid://cvg8hbiprdvn1"
+path="res://.godot/imported/Green.png-12264d710b378e2f86d267ef5280a457.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tile.png"
-dest_files=["res://.godot/imported/Tile.png-d29c0edd8b44896fbe5e0b50e03f0435.ctex"]
+source_file="res://Assets/Tiles/Green.png"
+dest_files=["res://.godot/imported/Green.png-12264d710b378e2f86d267ef5280a457.ctex"]
 
 [params]
 
