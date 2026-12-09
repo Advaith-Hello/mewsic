@@ -5,7 +5,7 @@ const ENEMY = preload("uid://olx0r3uiayh2")
 var population = 10
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		spawn_enemy()
 

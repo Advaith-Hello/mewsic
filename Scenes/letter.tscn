@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://36ogjx43rg8s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2m5a4"]
+font_size = 8
+
+[node name="Letter" type="Node2D" unique_id=751193694]
+
+[node name="Label" type="Label" parent="." unique_id=1446826062]
+offset_left = -3.0
+offset_top = -7.0
+offset_right = 3.0
+offset_bottom = 5.0
+text = "A"
+label_settings = SubResource("LabelSettings_2m5a4")
