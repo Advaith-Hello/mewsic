@@ -12,6 +12,8 @@ var recoil_cooldown = 0.2
 
 var move_dir = Vector2.RIGHT
 
+var attackTimer: float = 0.0
+var attackCoolDown = Globals.instrument
 
 func hurt(damage: float):
 	Globals.player_health -= damage
@@ -32,6 +34,8 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	attackTimer += delta
+	
 	recoil_timer += delta
 	Globals.player_pos = global_position
 	
@@ -50,13 +54,16 @@ func _physics_process(delta: float) -> void:
 	
 	if recoil_timer >= recoil_cooldown: curr_speed = Globals.move_speed
 	
-	if Input.is_action_just_pressed("ui_accept"):
-		var bullet = BULLET.instantiate()
-		bullet.global_position = global_position
-		bullet.input_vel = velocity
-		bullet.input_dir = move_dir
-		recoil_timer = recoil_cooldown
-		curr_speed = RECOIL_SPEED
-		get_tree().root.add_child(bullet)
+	if Input.is_action_just_pressed("ui_accept") and attackTimer >= attackCoolDown:
+		attackTimer = 0.0
+		
+		var attack = Globals.instruments[Globals.instrument].instantiate()
+		attack.global_position = global_position
+		if Globals.instrument == 0:
+			attack.input_vel = move_dir * Globals.move_speed
+			attack.input_dir = move_dir
+			recoil_timer = recoil_cooldown
+			curr_speed = RECOIL_SPEED
+		get_tree().root.add_child(attack)
 
 	move_and_slide()

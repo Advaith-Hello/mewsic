@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dipnif04ungrj" path="res://Assets/shop1.png" id="1_ca5jm"]
 [ext_resource type="Texture2D" uid="uid://douuht5118qsd" path="res://Assets/shop2.png" id="2_4nf6r"]
 [ext_resource type="Texture2D" uid="uid://doxg4ygpd8bdv" path="res://Assets/oldchud.png" id="2_4q1q2"]
+[ext_resource type="Script" uid="uid://88em0em1mhdg" path="res://Scripts/shopButton.gd" id="4_4nf6r"]
+[ext_resource type="Script" uid="uid://dhs605625p54u" path="res://Scripts/return.gd" id="5_qqqyk"]
 
 [node name="Node2D" type="Node2D" unique_id=2104364182]
 
@@ -48,6 +50,8 @@ offset_top = -80.0
 offset_right = -427.0
 offset_bottom = -49.0
 text = "Speed: 0"
+script = ExtResource("4_4nf6r")
+id = 1
 
 [node name="Label" type="Label" parent="Speed" unique_id=202702113]
 layout_mode = 0
@@ -86,3 +90,14 @@ offset_top = 2.5
 offset_right = 218.0
 offset_bottom = 25.5
 text = "$10"
+
+[node name="Return" type="Button" parent="." unique_id=776594188]
+offset_left = 22.0
+offset_top = -218.0
+offset_right = 84.0
+offset_bottom = -187.0
+text = "Return"
+script = ExtResource("5_qqqyk")
+
+[connection signal="pressed" from="Speed" to="Speed" method="_on_pressed"]
+[connection signal="pressed" from="Return" to="Return" method="_on_pressed"]

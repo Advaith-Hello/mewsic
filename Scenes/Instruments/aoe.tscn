@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dppuw4xjdau53"]
+
+[ext_resource type="Script" uid="uid://w28jdj5ckvb8" path="res://Scripts/AOE.gd" id="1_ojyo2"]
+[ext_resource type="Texture2D" uid="uid://cm8m4xe8kfkct" path="res://Assets/Notes.png" id="2_4m2sn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b2n1x"]
+radius = 50.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ca6vd"]
+particles_animation = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_oy2gb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_dasfl"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_qbh0v"]
+offsets = PackedFloat32Array(0, 0.20341435, 0.44444445, 0.68301505, 1)
+colors = PackedColorArray(1, 1, 1, 1, 4.813075e-06, 0.91238344, 0.88382554, 1, 0.9613671, 2.8300881e-05, 0.67418426, 1, 0.094078474, 0, 0.9398569, 1, 0, 0, 0, 1)
+
+[node name="AOE" type="Area2D" unique_id=915560046]
+scale = Vector2(8, 8)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ojyo2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1465369175]
+shape = SubResource("CircleShape2D_b2n1x")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=676709328]
+material = SubResource("CanvasItemMaterial_ca6vd")
+emitting = false
+amount = 150
+texture = ExtResource("2_4m2sn")
+lifetime = 0.4
+lifetime_randomness = 0.1
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 75.0
+initial_velocity_max = 150.0
+scale_amount_min = 5.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_oy2gb")
+color_ramp = SubResource("Gradient_dasfl")
+color_initial_ramp = SubResource("Gradient_qbh0v")
+anim_offset_max = 1.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
