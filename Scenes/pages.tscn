@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdvh3smirlmek"]
+
+[ext_resource type="Texture2D" uid="uid://27eih4klomr5" path="res://Assets/Pages.png" id="1_c73rk"]
+[ext_resource type="Script" uid="uid://d1h7nehbommwt" path="res://Scripts/pages.gd" id="1_de6uu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2m5a4"]
+radius = 5.3851647
+
+[node name="Area2D" type="Area2D" unique_id=466744978]
+scale = Vector2(4, 4)
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_de6uu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=335124960]
+texture = ExtResource("1_c73rk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1346224495]
+shape = SubResource("CircleShape2D_2m5a4")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1469526989]
+emission_shape = 1
+emission_sphere_radius = 15.0
+gravity = Vector2(0, -10)
+scale_amount_min = 4.0
+scale_amount_max = 10.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

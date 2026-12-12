@@ -3,9 +3,41 @@
 [ext_resource type="Script" uid="uid://c05i7axfp1op1" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://crgphesmlahy5" path="res://Assets/Book4.png" id="2_afpow"]
 [ext_resource type="Texture2D" uid="uid://m6ud80aljum3" path="res://Assets/BrownPixel.png" id="4_287tu"]
+[ext_resource type="Texture2D" uid="uid://ogbwtbng7v4w" path="res://Assets/Letters.png" id="4_0830c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2m5a4"]
-radius = 63.126858
+radius = 40.0
+
+[sub_resource type="Curve" id="Curve_0830c"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, -200), 0.0, 0.0, 0, 0, Vector2(0.87765956, -119.101135), 0.0, 0.0, 0, 0, Vector2(1, 200), 560.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_287tu"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ghaa6"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2m5a4"]
+size = Vector2(420, 90)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kqmrj"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_auwsv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_1dp5w"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_287tu"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_287tu"]
 atlas = ExtResource("2_afpow")
@@ -114,18 +146,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Curve" id="Curve_0830c"]
-_limits = [-200.0, 200.0, 0.0, 1.0]
-_data = [Vector2(0.01942791, -5.062134), 0.0, 220.7896, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Curve" id="Curve_287tu"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_ghaa6"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1490714816 groups=["enemy"]]
 collision_layer = 2
 motion_mode = 1
@@ -133,11 +153,6 @@ script = ExtResource("1_1f0kj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1332520885]
 shape = SubResource("CircleShape2D_2m5a4")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=406735956]
-scale = Vector2(8, 8)
-sprite_frames = SubResource("SpriteFrames_1f0kj")
-animation = &"open_top"
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=297665785]
 emitting = false
@@ -151,10 +166,38 @@ spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_min = 500.0
 initial_velocity_max = 500.0
-linear_accel_min = -100.0
-linear_accel_max = -100.0
+linear_accel_min = 6.0
+linear_accel_max = 6.0
 linear_accel_curve = SubResource("Curve_0830c")
 scale_amount_min = 10.0
 scale_amount_max = 20.0
 scale_amount_curve = SubResource("Curve_287tu")
 color_ramp = SubResource("Gradient_ghaa6")
+
+[node name="LetterSpam" type="Area2D" parent="." unique_id=1291331240]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LetterSpam" unique_id=444079611]
+position = Vector2(200, 0)
+shape = SubResource("RectangleShape2D_2m5a4")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="LetterSpam" unique_id=185928784]
+material = SubResource("CanvasItemMaterial_kqmrj")
+emitting = false
+amount = 100
+texture = ExtResource("4_0830c")
+lifetime = 2.0
+emission_shape = 1
+emission_sphere_radius = 30.0
+spread = 30.0
+gravity = Vector2(0, 0)
+scale_amount_min = 4.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_auwsv")
+color_ramp = SubResource("Gradient_1dp5w")
+color_initial_ramp = SubResource("Gradient_287tu")
+anim_offset_max = 1.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=406735956]
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_1f0kj")
+animation = &"open_top"

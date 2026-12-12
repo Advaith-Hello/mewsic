@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bmulo4bne8pkr"]
+
+[ext_resource type="Texture2D" uid="uid://dipnif04ungrj" path="res://Assets/shop1.png" id="1_ca5jm"]
+[ext_resource type="Texture2D" uid="uid://douuht5118qsd" path="res://Assets/shop2.png" id="2_4nf6r"]
+[ext_resource type="Texture2D" uid="uid://doxg4ygpd8bdv" path="res://Assets/oldchud.png" id="2_4q1q2"]
+
+[node name="Node2D" type="Node2D" unique_id=2104364182]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=538539577]
+
+[node name="Shop1" type="Sprite2D" parent="Node2D" unique_id=1027102185]
+modulate = Color(0.713952, 0.71395195, 0.7139519, 1)
+position = Vector2(0, -40)
+scale = Vector2(9, 9)
+texture = ExtResource("1_ca5jm")
+
+[node name="Camera2D" type="Camera2D" parent="Node2D" unique_id=130951130]
+
+[node name="Oldchud" type="Sprite2D" parent="Node2D" unique_id=740885517]
+position = Vector2(-3, 199)
+scale = Vector2(15, 15)
+texture = ExtResource("2_4q1q2")
+
+[node name="Shop2" type="Sprite2D" parent="Node2D" unique_id=66684212]
+modulate = Color(0.6599298, 0.65992975, 0.65992975, 1)
+position = Vector2(2.3841858e-07, 400.00003)
+scale = Vector2(9, 9)
+texture = ExtResource("2_4nf6r")
+
+[node name="Strength" type="Button" parent="." unique_id=566551082]
+offset_left = -500.0
+offset_top = -215.0
+offset_right = -407.0
+offset_bottom = -184.0
+text = "Strength: 0"
+
+[node name="Speed" type="Button" parent="." unique_id=1627161040]
+offset_left = -500.0
+offset_top = -80.0
+offset_right = -427.0
+offset_bottom = -49.0
+text = "Speed: 0"
+
+[node name="Regen" type="Button" parent="." unique_id=632581861]
+offset_left = -500.0
+offset_top = 40.0
+offset_right = -379.0
+offset_bottom = 71.0
+text = "Regeneration: 0"
+
+[node name="Magnet" type="Button" parent="." unique_id=840824431]
+offset_left = -500.0
+offset_top = 150.0
+offset_right = -415.0
+offset_bottom = 181.0
+text = "Magnet: 0"

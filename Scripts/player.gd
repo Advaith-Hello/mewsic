@@ -2,10 +2,9 @@ extends CharacterBody2D
 
 const BULLET = preload("uid://cmlr5xmnev6ed")
 
-const MOVE_SPEED   = 500.0
 const RECOIL_SPEED = 200.0
 
-var curr_speed = MOVE_SPEED
+var curr_speed = Globals.move_speed
 
 var recoil_timer = 0.0
 var recoil_cooldown = 0.2
@@ -13,8 +12,21 @@ var recoil_cooldown = 0.2
 var move_dir = Vector2.RIGHT
 
 
+func hurt(damage: float):
+	Globals.player_health -= damage
+
+
+func _ready() -> void:
+	Globals.player = self
+
+
+func _process(_delta: float) -> void:
+	if Globals.player_health <= 0:
+		get_tree().change_scene_to_file("uid://de3ffvbcilr8m")
+
+
 func _physics_process(delta: float) -> void:
-	recoil_timer -= delta
+	recoil_timer += delta
 	Globals.player_pos = global_position
 	
 	var input_dir := Input.get_vector("left", "right", "up", "down")
@@ -29,6 +41,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, curr_speed)
 		velocity.y = move_toward(velocity.y, 0, curr_speed)
+	
+	if recoil_timer >= recoil_cooldown: curr_speed = Globals.move_speed
 	
 	if Input.is_action_just_pressed("ui_accept"):
 		var bullet = BULLET.instantiate()
