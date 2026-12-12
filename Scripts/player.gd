@@ -5,6 +5,7 @@ const BULLET = preload("uid://cmlr5xmnev6ed")
 const RECOIL_SPEED = 200.0
 
 var curr_speed = Globals.move_speed
+var damageSpeed = 5.0
 
 var recoil_timer = 0.0
 var recoil_cooldown = 0.2
@@ -14,13 +15,18 @@ var move_dir = Vector2.RIGHT
 
 func hurt(damage: float):
 	Globals.player_health -= damage
+	$AnimatedSprite2D.self_modulate = Color(1.0, 0.0, 0.0, 1.0)
 
 
 func _ready() -> void:
 	Globals.player = self
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	$AnimatedSprite2D.self_modulate.g = lerpf(
+		$AnimatedSprite2D.self_modulate.g, 1.0, delta * damageSpeed)
+	$AnimatedSprite2D.self_modulate.b = lerpf(
+		$AnimatedSprite2D.self_modulate.b, 1.0, delta * damageSpeed)
 	if Globals.player_health <= 0:
 		get_tree().change_scene_to_file("uid://de3ffvbcilr8m")
 

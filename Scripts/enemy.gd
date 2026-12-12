@@ -2,7 +2,8 @@ extends CharacterBody2D
 
 const PAGES = preload("uid://cdvh3smirlmek")
 
-const SPEED: float = 100.0
+const SPEED: float   = 100.0
+const ENEMY_TOUCHING = 100.0
 
 const DISTANCE_MIN = 300.0
 const DISTANCE_MAX = 500.0
@@ -84,8 +85,10 @@ func _process(delta: float) -> void:
 	
 	if whoami == "LETTER":
 		$AnimatedSprite2D.self_modulate = Color(0.0, 0.594, 0.725, 1.0)
-	$AnimatedSprite2D.self_modulate.g = lerpf($AnimatedSprite2D.self_modulate.g, 1.0, delta * damageSpeed)
-	$AnimatedSprite2D.self_modulate.b = lerpf($AnimatedSprite2D.self_modulate.b, 1.0, delta * damageSpeed)
+	$AnimatedSprite2D.self_modulate.g = lerpf(
+		$AnimatedSprite2D.self_modulate.g, 1.0, delta * damageSpeed)
+	$AnimatedSprite2D.self_modulate.b = lerpf(
+		$AnimatedSprite2D.self_modulate.b, 1.0, delta * damageSpeed)
 	
 	if health <= 0.0: die()
 	up_timer += delta
@@ -114,14 +117,14 @@ func _physics_process(delta: float) -> void:
 		* Vector2.RIGHT.rotated(my_bob_offset)
 		* int(whoami == "LETTER"))
 	
-	at_spot = global_position.distance_to(go_to_location) < 100.0
+	at_spot = global_position.distance_to(go_to_location) < ENEMY_TOUCHING
 	
 	timer -= delta
 	if timer <= 0:
 		newDirection()
 		timer = wander_time
 	if ((at_spot and whoami == "LETTER") or 
-		(Globals.player_pos.distance_to(global_position) < 300.0 
+		(Globals.player_pos.distance_to(global_position) < ENEMY_TOUCHING
 		and whoami == "CLOSE")):
 		attack()
 	
