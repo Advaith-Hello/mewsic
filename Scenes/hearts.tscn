@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://w50jkujw6ehe"]
+
+[ext_resource type="Texture2D" uid="uid://cbl48s3hbgrke" path="res://Assets/HeartDie/1.png" id="1_vflfl"]
+[ext_resource type="Texture2D" uid="uid://cd35j8rspkle0" path="res://Assets/HeartDie/2.png" id="2_66vbi"]
+[ext_resource type="Texture2D" uid="uid://bexc8h7j5wx8g" path="res://Assets/HeartDie/3.png" id="3_mqiea"]
+[ext_resource type="Texture2D" uid="uid://b3mf25gry4i8p" path="res://Assets/HeartDie/4.png" id="4_41wsf"]
+[ext_resource type="Texture2D" uid="uid://cp5lalxcgp0v3" path="res://Assets/HeartMain/1.png" id="5_on6jc"]
+[ext_resource type="Texture2D" uid="uid://blaxrp44x6m8s" path="res://Assets/HeartMain/2.png" id="6_2rdoh"]
+[ext_resource type="Texture2D" uid="uid://cttu7g1bs17rj" path="res://Assets/HeartMain/3.png" id="7_cc3va"]
+[ext_resource type="Texture2D" uid="uid://baxkkp0t5y0qg" path="res://Assets/HeartMain/4.png" id="8_lfcl3"]
+[ext_resource type="Texture2D" uid="uid://dcuwco7vynpd8" path="res://Assets/HeartMain/5.png" id="9_r7hc2"]
+[ext_resource type="Script" uid="uid://dhig3vu8iosbn" path="res://Scripts/heart.gd" id="10_66vbi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h05na"]
+atlas = ExtResource("1_vflfl")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqfd7"]
+atlas = ExtResource("2_66vbi")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1tpj"]
+atlas = ExtResource("3_mqiea")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xepwm"]
+atlas = ExtResource("4_41wsf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjw6w"]
+atlas = ExtResource("5_on6jc")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fg60l"]
+atlas = ExtResource("6_2rdoh")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjl0t"]
+atlas = ExtResource("7_cc3va")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pasg8"]
+atlas = ExtResource("8_lfcl3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8dcg"]
+atlas = ExtResource("9_r7hc2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0m7fv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h05na")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqfd7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1tpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xepwm")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"death",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjw6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fg60l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjl0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pasg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8dcg")
+}],
+"loop": 0,
+"name": &"normal",
+"speed": 0.0
+}]
+
+[node name="Hearts" type="Node2D" unique_id=494002534]
+
+[node name="Heart0" type="AnimatedSprite2D" parent="." unique_id=1960687116]
+position = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_0m7fv")
+animation = &"normal"
+script = ExtResource("10_66vbi")
+
+[node name="Heart1" type="AnimatedSprite2D" parent="." unique_id=416008970]
+position = Vector2(24, 8)
+sprite_frames = SubResource("SpriteFrames_0m7fv")
+animation = &"normal"
+script = ExtResource("10_66vbi")
+whoami = 1
+
+[node name="Heart2" type="AnimatedSprite2D" parent="." unique_id=860641271]
+position = Vector2(40, 8)
+sprite_frames = SubResource("SpriteFrames_0m7fv")
+animation = &"normal"
+script = ExtResource("10_66vbi")
+whoami = 2
+
+[node name="Heart3" type="AnimatedSprite2D" parent="." unique_id=71454736]
+position = Vector2(56, 8)
+sprite_frames = SubResource("SpriteFrames_0m7fv")
+animation = &"normal"
+script = ExtResource("10_66vbi")
+whoami = 3
+
+[node name="Heart4" type="AnimatedSprite2D" parent="." unique_id=1625486144]
+position = Vector2(72, 8)
+sprite_frames = SubResource("SpriteFrames_0m7fv")
+animation = &"normal"
+script = ExtResource("10_66vbi")
+whoami = 4

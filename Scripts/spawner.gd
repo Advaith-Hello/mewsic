@@ -28,9 +28,7 @@ func spawn_enemy():
 	var enemy = ENEMY.instantiate()
 	add_child(enemy)
 	
-	if randf() < 0.2:
-		enemy.whoami = "LETTER"
-	else:
-		enemy.whoami = "CLOSE"
+	if randf() < 0.2: enemy.whoami = "LETTER"
+	else: enemy.whoami = "CLOSE"
 	
 	enemy.global_position = new_pos
