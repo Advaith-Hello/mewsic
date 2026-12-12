@@ -7,6 +7,7 @@ var population = 100
 
 func _ready() -> void:
 	for i in range(population):
+		Globals.enemies += 1
 		spawn_enemy()
 
 

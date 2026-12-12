@@ -31,6 +31,10 @@ func _process(delta: float) -> void:
 		$AnimatedSprite2D.self_modulate.b, 1.0, delta * damageSpeed)
 	if Globals.player_health <= 0:
 		get_tree().change_scene_to_file("uid://de3ffvbcilr8m")
+	if Globals.enemies == 0:
+		Globals.player_hearts = 5
+		Globals.player_health = 100.0
+		get_tree().change_scene_to_file.call_deferred("uid://bmulo4bne8pkr")
 
 
 func _physics_process(delta: float) -> void:

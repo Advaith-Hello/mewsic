@@ -80,6 +80,7 @@ func die():
 		page.global_position = global_position
 		if whoami == "LETTER": page.value *= 2
 		
+		Globals.enemies -= 1
 		queue_free()
 
 func _process(delta: float) -> void:

@@ -13,6 +13,8 @@ func _process(delta: float) -> void:
 		var dist = zero_distance - Globals.player_pos.distance_to(global_position)
 		vel += 0.02 * dist * delta
 		global_position += vel * Globals.player_pos.direction_to(global_position).normalized()
+	if Globals.enemies == 0:
+		_on_body_entered(Globals.player)
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("magnet"):

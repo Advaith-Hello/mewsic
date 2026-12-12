@@ -6,6 +6,10 @@ extends AnimatedSprite2D
 var dead_heart = false
 
 
+func _ready() -> void:
+	flip_h = true
+
+
 func _process(delta: float) -> void:
 	if dead_heart: return
 	var health_for_me = Globals.player_health - (whoami * 20.0)
