@@ -74,9 +74,12 @@ func die():
 	if not is_queued_for_deletion():
 		$CPUParticles2D.emitting = true
 		$CPUParticles2D.reparent(get_parent())
+		
 		var page = PAGES.instantiate()
 		get_parent().add_child(page)
 		page.global_position = global_position
+		if whoami == "LETTER": page.value *= 2
+		
 		queue_free()
 
 func _process(delta: float) -> void:

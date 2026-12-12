@@ -30,7 +30,8 @@ window/stretch/aspect="expand"
 folder_colors={
 "res://Assets/": "red",
 "res://Scenes/": "orange",
-"res://Scripts/": "yellow"
+"res://Scripts/": "yellow",
+"res://Shaders/": "green"
 }
 
 [global_group]

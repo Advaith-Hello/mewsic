@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c05i7axfp1op1" path="res://Scripts/enemy.gd" id="1_1f0kj"]
 [ext_resource type="Texture2D" uid="uid://crgphesmlahy5" path="res://Assets/Book4.png" id="2_afpow"]
-[ext_resource type="Texture2D" uid="uid://m6ud80aljum3" path="res://Assets/BrownPixel.png" id="4_287tu"]
 [ext_resource type="Texture2D" uid="uid://ogbwtbng7v4w" path="res://Assets/Letters.png" id="4_0830c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2m5a4"]
@@ -18,7 +17,11 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_ghaa6"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+colors = PackedColorArray(1, 0.53333336, 1, 1, 0.654902, 0.25490198, 0.050980393, 1)
+
+[sub_resource type="Gradient" id="Gradient_0830c"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.8980392, 0.18431373, 0.07450981, 1, 0.40784314, 0.24313726, 0.047058824, 1, 0.9490196, 0.29411766, 0.19607843, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2m5a4"]
 size = Vector2(420, 90)
@@ -156,8 +159,7 @@ shape = SubResource("CircleShape2D_2m5a4")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=297665785]
 emitting = false
-amount = 25
-texture = ExtResource("4_287tu")
+amount = 100
 one_shot = true
 explosiveness = 1.0
 emission_shape = 1
@@ -170,9 +172,10 @@ linear_accel_min = 6.0
 linear_accel_max = 6.0
 linear_accel_curve = SubResource("Curve_0830c")
 scale_amount_min = 10.0
-scale_amount_max = 20.0
+scale_amount_max = 30.0
 scale_amount_curve = SubResource("Curve_287tu")
 color_ramp = SubResource("Gradient_ghaa6")
+color_initial_ramp = SubResource("Gradient_0830c")
 
 [node name="LetterSpam" type="Area2D" parent="." unique_id=1291331240]
 
