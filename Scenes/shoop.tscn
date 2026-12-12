@@ -34,12 +34,28 @@ offset_right = -407.0
 offset_bottom = -184.0
 text = "Strength: 0"
 
+[node name="Label" type="Label" parent="Strength" unique_id=1551885843]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 2.5
+offset_right = 218.0
+offset_bottom = 25.5
+text = "$10"
+
 [node name="Speed" type="Button" parent="." unique_id=1627161040]
 offset_left = -500.0
 offset_top = -80.0
 offset_right = -427.0
 offset_bottom = -49.0
 text = "Speed: 0"
+
+[node name="Label" type="Label" parent="Speed" unique_id=202702113]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 2.5
+offset_right = 218.0
+offset_bottom = 25.5
+text = "$10"
 
 [node name="Regen" type="Button" parent="." unique_id=632581861]
 offset_left = -500.0
@@ -48,9 +64,25 @@ offset_right = -379.0
 offset_bottom = 71.0
 text = "Regeneration: 0"
 
+[node name="Label" type="Label" parent="Regen" unique_id=1120259552]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 2.5
+offset_right = 218.0
+offset_bottom = 25.5
+text = "$10"
+
 [node name="Magnet" type="Button" parent="." unique_id=840824431]
 offset_left = -500.0
 offset_top = 150.0
 offset_right = -415.0
 offset_bottom = 181.0
 text = "Magnet: 0"
+
+[node name="Label" type="Label" parent="Magnet" unique_id=1700093395]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 2.5
+offset_right = 218.0
+offset_bottom = 25.5
+text = "$10"

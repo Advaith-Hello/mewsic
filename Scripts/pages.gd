@@ -9,9 +9,6 @@ var vel = 0.0
 
 func _process(delta: float) -> void:
 	target = Globals.player_pos
-	#if entered:
-		#var weight = 1.0 - exp(-delta)
-		#global_position = global_position.lerp(target, weight)
 	if entered:
 		var dist = zero_distance - Globals.player_pos.distance_to(global_position)
 		vel += 0.02 * dist * delta
