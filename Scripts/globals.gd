@@ -21,6 +21,7 @@ var enemies: int = 0
 var money: int = 0
 var regen: float = 2.0
 
+var wave: int = 0
 var enemyMoney: float = 5.0
 
 var cranked_to_11: float = 0.0

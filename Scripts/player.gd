@@ -45,6 +45,7 @@ func _process(delta: float) -> void:
 	if Globals.enemies == 0:
 		Globals.player_hearts = 5
 		Globals.player_health = 100.0
+		Globals.wave += 1
 		get_tree().change_scene_to_file.call_deferred("uid://bmulo4bne8pkr")
 	
 	if Globals.cranked_to_11 > 100.0:

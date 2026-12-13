@@ -7,3 +7,5 @@ func _process(_delta: float) -> void:
 	material.set_shader_parameter("amount", amount)
 	# material.set_shader_parameter(
 	# "color", Color.from_hsv(1.0, 0.0, hue, 1.0))
+	if Globals.is_cranked_to_11: $Label.show()
+	else: $Label.hide()

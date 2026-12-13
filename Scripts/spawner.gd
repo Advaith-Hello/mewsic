@@ -2,11 +2,11 @@ extends Node2D
 
 
 const ENEMY = preload("uid://olx0r3uiayh2")
-var population = 100
+var population_start = 10
 
 
 func _ready() -> void:
-	for i in range(population):
+	for i in range(population_start * (1.2 ** Globals.wave)):
 		Globals.enemies += 1
 		spawn_enemy()
 

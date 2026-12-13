@@ -51,7 +51,7 @@ font_size = 64
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_344ge"]
 shader = ExtResource("8_ynf5e")
 shader_parameter/amount = 1.0
-shader_parameter/color = Vector4(0, 0, 0, 1)
+shader_parameter/color = Vector4(0.788, 0.078, 0.753, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jjvhh"]
 size = Vector2(5121.5, 20)
@@ -104,12 +104,27 @@ text = "Money: 0"
 label_settings = SubResource("LabelSettings_2m5a4")
 script = ExtResource("4_jjvhh")
 
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=589893503]
+offset_left = 421.0
+offset_top = 6.0
+offset_right = 1148.0
+offset_bottom = 42.0
+color = Color(0.06879827, 0.06879828, 0.06879828, 1)
+
 [node name="C11" type="ColorRect" parent="CanvasLayer" unique_id=815650455]
 material = SubResource("ShaderMaterial_344ge")
-offset_left = 437.0
-offset_right = 1152.0
-offset_bottom = 24.0
+offset_left = 427.0
+offset_top = 12.0
+offset_right = 1142.0
+offset_bottom = 36.0
 script = ExtResource("8_344ge")
+
+[node name="Label" type="Label" parent="CanvasLayer/C11" unique_id=1009147530]
+layout_mode = 0
+offset_left = 294.0
+offset_right = 417.0
+offset_bottom = 23.0
+text = "CRANKED TO 11"
 
 [node name="Hearts" parent="CanvasLayer" unique_id=494002534 instance=ExtResource("11_d1ilt")]
 scale = Vector2(4, 4)

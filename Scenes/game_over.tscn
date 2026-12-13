@@ -1,3 +1,28 @@
 [gd_scene format=3 uid="uid://de3ffvbcilr8m"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_i2yjh"]
+font_size = 128
+
 [node name="GameOver" type="Node2D" unique_id=1754291798]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=933859995]
+offset_left = -67.0
+offset_top = -51.0
+offset_right = 1272.0
+offset_bottom = 722.0
+color = Color(0.017732391, 0.017732391, 0.01773239, 1)
+
+[node name="Label" type="Label" parent="." unique_id=368794340]
+offset_left = 216.0
+offset_top = 233.0
+offset_right = 950.0
+offset_bottom = 408.0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_i2yjh")
+
+[node name="Label2" type="Label" parent="." unique_id=1189132997]
+offset_left = 518.0
+offset_top = 392.0
+offset_right = 684.0
+offset_bottom = 415.0
+text = "You are now a book :("

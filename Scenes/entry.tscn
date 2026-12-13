@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cnfoaft6bbxsv"]
+
+[ext_resource type="Script" uid="uid://7xmseqnm4m5n" path="res://Scripts/move_on.gd" id="1_xsdkm"]
+
+[node name="Entry" type="Node2D" unique_id=1767872300]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=923251839]
+offset_right = 1152.0
+offset_bottom = 648.0
+size_flags_horizontal = 20
+size_flags_vertical = 20
+script = ExtResource("1_xsdkm")
