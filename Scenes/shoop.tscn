@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://diimnbca57wjn" path="res://Scripts/instrumentBuy.gd" id="9_cya5a"]
 [ext_resource type="Texture2D" uid="uid://bnmukfx0v67fm" path="res://Assets/Drums.png" id="9_pvf6h"]
 [ext_resource type="Script" uid="uid://dv5xa0yfusac4" path="res://Scripts/wave.gd" id="10_5xxrt"]
+[ext_resource type="AudioStream" uid="uid://b563ky0kllx8y" path="res://Assets/music/Super Cool Shop Theme.mp3" id="13_cb3gc"]
+[ext_resource type="Script" uid="uid://drkjq23t8q0jq" path="res://Scripts/shop_music.gd" id="14_q3xa3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rqkp8"]
 atlas = ExtResource("4_5hk2y")
@@ -365,6 +367,12 @@ position = Vector2(-52.999996, 15.999998)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_5hk2y")
 frame = 4
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=600090616]
+stream = ExtResource("13_cb3gc")
+autoplay = true
+parameters/looping = true
+script = ExtResource("14_q3xa3")
 
 [connection signal="pressed" from="Money" to="Money" method="_on_pressed"]
 [connection signal="pressed" from="Speed" to="Speed" method="_on_pressed"]

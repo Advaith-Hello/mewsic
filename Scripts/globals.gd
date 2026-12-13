@@ -16,6 +16,8 @@ var player_health: float = 100.0
 var player_hearts: int = 5
 var magnet_radius: float = 50.0
 
+var shop_music_position: float = 0.0
+
 var move_speed = 500.0
 var enemies: int = 0
 var money: int = 0
