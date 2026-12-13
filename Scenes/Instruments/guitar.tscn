@@ -1,21 +1,23 @@
 [gd_scene format=3 uid="uid://cita75seheigd"]
 
 [ext_resource type="Script" uid="uid://tkyjta0qnbhj" path="res://Scripts/guitar.gd" id="1_41foy"]
+[ext_resource type="Texture2D" uid="uid://dvc8tf7vpugxj" path="res://Assets/laser.png" id="2_41foy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_41foy"]
-size = Vector2(2000, 100)
+size = Vector2(2000, 8)
 
 [node name="Guitar" type="Area2D" unique_id=2124570495]
 scale = Vector2(4, 4)
+collision_mask = 2
 script = ExtResource("1_41foy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1109337009]
 position = Vector2(1000, 0)
 shape = SubResource("RectangleShape2D_41foy")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=262140262]
-offset_top = -50.0
-offset_right = 2000.0
-offset_bottom = 50.0
+[node name="Laser" type="Sprite2D" parent="." unique_id=1084649504]
+position = Vector2(1000.00006, 0)
+scale = Vector2(250, 1)
+texture = ExtResource("2_41foy")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

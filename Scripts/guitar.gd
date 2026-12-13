@@ -4,13 +4,18 @@ var input_vel: Vector2
 var input_dir: Vector2
 
 var vel: Vector2
+var my_id = randi()
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	my_id = randi()
 	global_rotation = input_dir.angle()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.2).timeout
 	queue_free()
+
+
+func _process(_delta: float) -> void:
+	global_position = Globals.player_pos
 
 
 func _on_body_entered(body: Node2D) -> void:
