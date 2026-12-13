@@ -1,14 +1,16 @@
 extends Node
 
-var instrument: int = 1
+var instrument: int = 0
 
 var instruments: Array[PackedScene] = [preload("uid://cmlr5xmnev6ed"), preload("uid://dppuw4xjdau53"), preload("uid://dppuw4xjdau53")]
+var instrumentStrength: Array = [500.0, 50.0, 10.0, 10.0]
 # bullet, drums(AOE), guitar(Short AOE)
 
 var player: CharacterBody2D
 var player_pos: Vector2
 var player_health: float = 100.0
 var player_hearts: int = 5
+var magnet_radius: float = 50.0
 
 var move_speed = 500.0
 var enemies: int = 0
@@ -17,4 +19,6 @@ var regen: float = 2.0
 
 var cranked_to_11: float = 100.0
 
-var shopMoney: Array = [10, 10, 10, 10]
+var initialCost: int = 10
+var shopMoney: Array = [initialCost, initialCost, initialCost, initialCost]
+var shopClick: Array = [0, 0, 0, 0]

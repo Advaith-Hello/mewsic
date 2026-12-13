@@ -4,13 +4,23 @@ extends Button
 
 func _ready() -> void:
 	$Label.text = "$" + str(Globals.shopMoney[id])
+	$"../Label".text = "Money: " + str(Globals.money)
 
 func _on_pressed() -> void:
+	$"../Label".text = "Money: " + str(Globals.money)
 	if Globals.money >= Globals.shopMoney[id]:
+		Globals.shopClick[id] += 1
+		
 		Globals.money -= Globals.shopMoney[id]
-		Globals.shopMoney[id] *= 1.5
+		Globals.shopMoney[id] = ceil(1.8 * Globals.shopMoney[id])
 		$Label.text = "$" + str(Globals.shopMoney[id])
 		
-		if id == 1: Globals.move_speed *= 1.1
-		
-		print(Globals.move_speed)
+		if id == 1: 
+			Globals.move_speed *= 1.1
+			text = "Speed: " + str(Globals.shopClick[id])
+		if id == 2: 
+			Globals.regen *= 2
+			text = "Regen: " + str(Globals.shopClick[id])
+		if id == 3:
+			Globals.magnet_radius *= 1.1
+			text = "Magnet: " + str(Globals.shopClick[id])

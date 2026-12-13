@@ -27,4 +27,4 @@ func start_attack() -> void:
 	
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
-		body.hurt(my_id, 50)
+		body.hurt(my_id, Globals.instrumentStrength[1])

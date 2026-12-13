@@ -25,6 +25,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	$PageArea/CollisionShape2D2.shape.radius = Globals.magnet_radius
+	
 	$AnimatedSprite2D.self_modulate.g = lerpf(
 		$AnimatedSprite2D.self_modulate.g, 1.0, delta * damageSpeed)
 	$AnimatedSprite2D.self_modulate.b = lerpf(

@@ -4,9 +4,81 @@
 [ext_resource type="Texture2D" uid="uid://douuht5118qsd" path="res://Assets/shop2.png" id="2_4nf6r"]
 [ext_resource type="Texture2D" uid="uid://doxg4ygpd8bdv" path="res://Assets/oldchud.png" id="2_4q1q2"]
 [ext_resource type="Script" uid="uid://88em0em1mhdg" path="res://Scripts/shopButton.gd" id="4_4nf6r"]
+[ext_resource type="Texture2D" uid="uid://e6nf074h4o6y" path="res://Assets/ShopStuff.png" id="4_5hk2y"]
 [ext_resource type="Script" uid="uid://dhs605625p54u" path="res://Scripts/return.gd" id="5_qqqyk"]
+[ext_resource type="Texture2D" uid="uid://cp5lalxcgp0v3" path="res://Assets/HeartMain/1.png" id="6_ko7ox"]
 
-[node name="Node2D" type="Node2D" unique_id=2104364182]
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqkp8"]
+atlas = ExtResource("4_5hk2y")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvf6h"]
+atlas = ExtResource("4_5hk2y")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cya5a"]
+atlas = ExtResource("4_5hk2y")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5doyx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqkp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvf6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cya5a")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xxrt"]
+atlas = ExtResource("6_ko7ox")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a6r0r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqkp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvf6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cya5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xxrt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6an66"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqkp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvf6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cya5a")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[node name="Node2D2" type="Node2D" unique_id=2104364182]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=538539577]
 
@@ -29,25 +101,10 @@ position = Vector2(2.3841858e-07, 400.00003)
 scale = Vector2(9, 9)
 texture = ExtResource("2_4nf6r")
 
-[node name="Strength" type="Button" parent="." unique_id=566551082]
-offset_left = -500.0
-offset_top = -215.0
-offset_right = -407.0
-offset_bottom = -184.0
-text = "Strength: 0"
-
-[node name="Label" type="Label" parent="Strength" unique_id=1551885843]
-layout_mode = 0
-offset_left = 117.0
-offset_top = 2.5
-offset_right = 218.0
-offset_bottom = 25.5
-text = "$10"
-
 [node name="Speed" type="Button" parent="." unique_id=1627161040]
-offset_left = -500.0
+offset_left = -470.0
 offset_top = -80.0
-offset_right = -427.0
+offset_right = -397.0
 offset_bottom = -49.0
 text = "Speed: 0"
 script = ExtResource("4_4nf6r")
@@ -61,12 +118,20 @@ offset_right = 218.0
 offset_bottom = 25.5
 text = "$10"
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Speed" unique_id=242579365]
+position = Vector2(-52.999996, 15.999998)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_5doyx")
+frame = 1
+
 [node name="Regen" type="Button" parent="." unique_id=632581861]
-offset_left = -500.0
+offset_left = -470.0
 offset_top = 40.0
-offset_right = -379.0
+offset_right = -396.0
 offset_bottom = 71.0
-text = "Regeneration: 0"
+text = "Regen: 0"
+script = ExtResource("4_4nf6r")
+id = 2
 
 [node name="Label" type="Label" parent="Regen" unique_id=1120259552]
 layout_mode = 0
@@ -76,12 +141,20 @@ offset_right = 218.0
 offset_bottom = 25.5
 text = "$10"
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Regen" unique_id=1215748513]
+position = Vector2(-53, 20)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_a6r0r")
+frame = 3
+
 [node name="Magnet" type="Button" parent="." unique_id=840824431]
-offset_left = -500.0
+offset_left = -470.0
 offset_top = 150.0
-offset_right = -415.0
+offset_right = -385.0
 offset_bottom = 181.0
 text = "Magnet: 0"
+script = ExtResource("4_4nf6r")
+id = 3
 
 [node name="Label" type="Label" parent="Magnet" unique_id=1700093395]
 layout_mode = 0
@@ -91,6 +164,12 @@ offset_right = 218.0
 offset_bottom = 25.5
 text = "$10"
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Magnet" unique_id=1291726178]
+position = Vector2(-52.999996, 15.999998)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_6an66")
+frame = 2
+
 [node name="Return" type="Button" parent="." unique_id=776594188]
 offset_left = 22.0
 offset_top = -218.0
@@ -99,5 +178,22 @@ offset_bottom = -187.0
 text = "Return"
 script = ExtResource("5_qqqyk")
 
+[node name="Label" type="Label" parent="." unique_id=1286052264]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -556.0
+offset_top = -318.0
+offset_right = -485.0
+offset_bottom = -295.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+text = "Money: 0"
+
 [connection signal="pressed" from="Speed" to="Speed" method="_on_pressed"]
+[connection signal="pressed" from="Regen" to="Regen" method="_on_pressed"]
+[connection signal="pressed" from="Magnet" to="Magnet" method="_on_pressed"]
 [connection signal="pressed" from="Return" to="Return" method="_on_pressed"]
