@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://e6nf074h4o6y" path="res://Assets/ShopStuff.png" id="4_5hk2y"]
 [ext_resource type="Script" uid="uid://dhs605625p54u" path="res://Scripts/return.gd" id="5_qqqyk"]
 [ext_resource type="Texture2D" uid="uid://cp5lalxcgp0v3" path="res://Assets/HeartMain/1.png" id="6_ko7ox"]
+[ext_resource type="Texture2D" uid="uid://dsh5vhgwco5y6" path="res://Assets/Guitar.png" id="6_rqkp8"]
+[ext_resource type="Texture2D" uid="uid://27eih4klomr5" path="res://Assets/Pages.png" id="7_cya5a"]
+[ext_resource type="Script" uid="uid://diimnbca57wjn" path="res://Scripts/instrumentBuy.gd" id="9_cya5a"]
+[ext_resource type="Texture2D" uid="uid://bnmukfx0v67fm" path="res://Assets/Drums.png" id="9_pvf6h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rqkp8"]
 atlas = ExtResource("4_5hk2y")
@@ -20,6 +24,37 @@ region = Rect2(16, 0, 16, 16)
 atlas = ExtResource("4_5hk2y")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cb3gc"]
+atlas = ExtResource("6_rqkp8")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5ca6"]
+atlas = ExtResource("7_cya5a")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pvf6h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqkp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvf6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cya5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb3gc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5ca6")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_5doyx"]
 animations = [{
 "frames": [{
@@ -31,6 +66,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cya5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb3gc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5ca6")
 }],
 "loop": 0,
 "name": &"default",
@@ -78,6 +119,53 @@ animations = [{
 "speed": 0.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ko7ox"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqkp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvf6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cya5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb3gc")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3xa3"]
+atlas = ExtResource("9_pvf6h")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5hk2y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqkp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvf6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cya5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cb3gc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3xa3")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 0.0
+}]
+
 [node name="Node2D2" type="Node2D" unique_id=2104364182]
 
 [node name="Node2D" type="Node2D" parent="." unique_id=538539577]
@@ -100,6 +188,28 @@ modulate = Color(0.6599298, 0.65992975, 0.65992975, 1)
 position = Vector2(2.3841858e-07, 400.00003)
 scale = Vector2(9, 9)
 texture = ExtResource("2_4nf6r")
+
+[node name="Money" type="Button" parent="." unique_id=567400391]
+offset_left = -470.0
+offset_top = -214.0
+offset_right = -397.0
+offset_bottom = -183.0
+text = "Money: 0"
+script = ExtResource("4_4nf6r")
+
+[node name="Label" type="Label" parent="Money" unique_id=1259740753]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 2.5
+offset_right = 218.0
+offset_bottom = 25.5
+text = "$10"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Money" unique_id=952849674]
+position = Vector2(-52.999996, 15.999998)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_pvf6h")
+frame = 4
 
 [node name="Speed" type="Button" parent="." unique_id=1627161040]
 offset_left = -470.0
@@ -193,7 +303,56 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 text = "Money: 0"
 
+[node name="Guitar" type="Button" parent="." unique_id=1948373374]
+offset_left = 369.0
+offset_top = -209.0
+offset_right = 442.0
+offset_bottom = -178.0
+text = "Guitar"
+script = ExtResource("9_cya5a")
+id = 1
+
+[node name="Label" type="Label" parent="Guitar" unique_id=951964871]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 2.5
+offset_right = 218.0
+offset_bottom = 25.5
+text = "$5000"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Guitar" unique_id=2011309307]
+position = Vector2(-52.999996, 15.999998)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_ko7ox")
+frame = 3
+
+[node name="Drums" type="Button" parent="." unique_id=347885516]
+offset_left = 372.0
+offset_top = -88.0
+offset_right = 445.0
+offset_bottom = -57.0
+text = "Drum"
+script = ExtResource("9_cya5a")
+id = 2
+
+[node name="Label" type="Label" parent="Drums" unique_id=530676840]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 2.5
+offset_right = 218.0
+offset_bottom = 25.5
+text = "$10000"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Drums" unique_id=669597896]
+position = Vector2(-52.999996, 15.999998)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_5hk2y")
+frame = 4
+
+[connection signal="pressed" from="Money" to="Money" method="_on_pressed"]
 [connection signal="pressed" from="Speed" to="Speed" method="_on_pressed"]
 [connection signal="pressed" from="Regen" to="Regen" method="_on_pressed"]
 [connection signal="pressed" from="Magnet" to="Magnet" method="_on_pressed"]
 [connection signal="pressed" from="Return" to="Return" method="_on_pressed"]
+[connection signal="pressed" from="Guitar" to="Guitar" method="_on_pressed"]
+[connection signal="pressed" from="Drums" to="Drums" method="_on_pressed"]

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://2dpq6jj5exgj" path="res://Scripts/bar.gd" id="8_344ge"]
 [ext_resource type="Shader" uid="uid://bgi66xolcamy3" path="res://Shaders/c11.gdshader" id="8_ynf5e"]
 [ext_resource type="PackedScene" uid="uid://w50jkujw6ehe" path="res://Scenes/hearts.tscn" id="11_d1ilt"]
+[ext_resource type="AudioStream" uid="uid://ri5us81bcu68" path="res://Assets/music/Game Jamming It - Plain V3.mp3" id="12_6iyac"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fdbhl"]
 texture = ExtResource("1_6bp64")
@@ -132,3 +133,6 @@ shape = SubResource("RectangleShape2D_21xkr")
 position = Vector2(-1750, 0)
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_344ge")
+
+[node name="GameMusic" type="AudioStreamPlayer2D" parent="." unique_id=47228756]
+stream = ExtResource("12_6iyac")

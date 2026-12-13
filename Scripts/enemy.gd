@@ -78,7 +78,6 @@ func die():
 		var page = PAGES.instantiate()
 		get_parent().add_child.call_deferred(page)
 		page.global_position = global_position
-		if whoami == "LETTER": page.value *= 2
 		
 		Globals.enemies -= 1
 		queue_free()

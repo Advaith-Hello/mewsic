@@ -12,8 +12,8 @@ var recoil_cooldown = 0.2
 
 var move_dir = Vector2.RIGHT
 
-var attackTimer: float = Globals.instrument
-var attackCoolDown = Globals.instrument
+var attackTimer: float = min(1, Globals.instrument)
+var attackCoolDown = min(1, Globals.instrument)
 
 func hurt(damage: float):
 	Globals.player_health -= damage
@@ -22,6 +22,8 @@ func hurt(damage: float):
 
 func _ready() -> void:
 	Globals.player = self
+	$"../GameMusic".play()
+	
 
 
 func _process(delta: float) -> void:
@@ -70,7 +72,7 @@ func _physics_process(delta: float) -> void:
 			attack.input_dir = move_dir
 			recoil_timer = recoil_cooldown
 			curr_speed = RECOIL_SPEED
-		if Globals.instrument == 2:
+		if Globals.instrument == 1:
 			attack.input_dir = move_dir
 			
 		get_tree().root.add_child(attack)

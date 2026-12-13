@@ -1,6 +1,5 @@
 extends Area2D
 
-var value = 5
 var target
 var entered = false
 
@@ -22,5 +21,5 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		Globals.money += randi_range(1, value)
+		Globals.money += randi_range(1, Globals.enemyMoney)
 		queue_free()

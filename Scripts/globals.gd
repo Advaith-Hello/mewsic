@@ -1,11 +1,11 @@
 extends Node
 
-var instrument: int = 2
+var instrument: int = 0
 
 var instruments: Array[PackedScene] = [
 	preload("uid://cmlr5xmnev6ed"), # Bullet
-	preload("uid://dppuw4xjdau53"), # Drums
-	preload("uid://cita75seheigd")  # Guitar
+	preload("uid://cita75seheigd"),  # Guitar
+	preload("uid://dppuw4xjdau53")  # Drums
 ]
 
 var instrumentStrength: Array = [500.0, 50.0, 10.0, 10.0]
@@ -20,6 +20,8 @@ var move_speed = 500.0
 var enemies: int = 0
 var money: int = 0
 var regen: float = 2.0
+
+var enemyMoney: float = 5.0
 
 var cranked_to_11: float = 100.0
 
