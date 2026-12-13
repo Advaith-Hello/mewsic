@@ -5,6 +5,13 @@ extends Button
 func _ready() -> void:
 	$Label.text = "$" + str(Globals.shopMoney[id])
 	$"../Label".text = "Money: " + str(Globals.money)
+	
+	if id == 1:
+		text = "Speed: " + str(Globals.shopClick[id])
+	if id == 2:
+		text = "Regen: " + str(Globals.shopClick[id])
+	if id == 3:
+		text = "Magnet: " + str(Globals.shopClick[id])
 
 func _on_pressed() -> void:
 	$"../Label".text = "Money: " + str(Globals.money)

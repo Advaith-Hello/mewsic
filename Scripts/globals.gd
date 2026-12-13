@@ -1,12 +1,14 @@
 extends Node
 
-var instrument: int = 2
+var instrument: int = 1
 
 var instruments: Array[PackedScene] = [
 	preload("uid://cmlr5xmnev6ed"), # Bullet
 	preload("uid://dppuw4xjdau53"), # Drums
 	preload("uid://cita75seheigd")  # Guitar
 ]
+
+var instrumentStrength: Array = [500.0, 50.0, 10.0, 10.0]
 
 var player: CharacterBody2D
 var player_pos: Vector2
