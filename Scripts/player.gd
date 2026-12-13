@@ -96,7 +96,7 @@ func _physics_process(delta: float) -> void:
 			recoil_timer = recoil_cooldown
 			curr_speed = RECOIL_SPEED
 		
-		if Globals.instrument == 2:
+		if Globals.instrument == 1:
 			attack.input_dir = move_dir
 		
 		if Globals.is_cranked_to_11:
