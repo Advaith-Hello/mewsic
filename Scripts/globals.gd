@@ -32,3 +32,21 @@ var is_cranked_to_11: bool = false
 var initialCost: int = 10
 var shopMoney: Array = [initialCost, initialCost, initialCost, initialCost]
 var shopClick: Array = [0, 0, 0, 0]
+
+func change_scene(new_scene: String) -> void:
+	
+	var fade_rect = ColorRect.new()
+	fade_rect.color = Color(0.0, 0.0, 0.0, 0.0)
+	fade_rect.size = Vector2(8192, 4096)
+	fade_rect.global_position = Vector2(4096, 2048)
+	get_tree().root.add_child(fade_rect)
+	
+	var tween = create_tween()
+	tween.tween_property(fade_rect, "color:a", 1.0, 0.25)
+	await tween.finished
+	get_tree().change_scene_to_file(new_scene)
+	
+	tween = create_tween()
+	tween.tween_property(fade_rect, "color:a", 0.0, 0.25)
+	await tween.finished
+	fade_rect.queue_free()
