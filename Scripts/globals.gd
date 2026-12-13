@@ -23,7 +23,8 @@ var regen: float = 2.0
 
 var enemyMoney: float = 5.0
 
-var cranked_to_11: float = 100.0
+var cranked_to_11: float = 0.0
+var is_cranked_to_11: bool = false
 
 var initialCost: int = 10
 var shopMoney: Array = [initialCost, initialCost, initialCost, initialCost]

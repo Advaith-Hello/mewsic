@@ -71,3 +71,11 @@ shape = SubResource("CircleShape2D_kqmrj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711101073]
 sprite_frames = SubResource("SpriteFrames_2m5a4")
 animation = &"walking"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=577373576]
+z_index = 4096
+offset_left = -4096.0
+offset_top = -2048.0
+offset_right = 4096.0
+offset_bottom = 2048.0
+color = Color(1, 0, 1, 0.09411765)

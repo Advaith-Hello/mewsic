@@ -80,6 +80,7 @@ func die():
 		page.global_position = global_position
 		
 		Globals.enemies -= 1
+		Globals.cranked_to_11 += 5.0
 		queue_free()
 
 func _process(delta: float) -> void:
