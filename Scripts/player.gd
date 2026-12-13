@@ -12,7 +12,7 @@ var recoil_cooldown = 0.2
 
 var move_dir = Vector2.RIGHT
 
-var attackTimer: float = 0.0
+var attackTimer: float = Globals.instrument
 var attackCoolDown = Globals.instrument
 
 func hurt(damage: float):
@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 			curr_speed = RECOIL_SPEED
 		if Globals.instrument == 2:
 			attack.input_dir = move_dir
-			attack.start_attack_var = true
+			
 		get_tree().root.add_child(attack)
 
 	move_and_slide()

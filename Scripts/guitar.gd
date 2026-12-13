@@ -1,25 +1,18 @@
 extends Area2D
 
-
-const DISTANCE_MAX = 1000.0
-
+var input_vel: Vector2
 var input_dir: Vector2
 
-var attackTime: float = 3.0
-var my_id = randi()
-var start_attack_var = false
+var vel: Vector2
 
+
+# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	my_id = randi()
+	global_rotation = input_dir.angle()
+	await get_tree().create_timer(2.0).timeout
+	queue_free()
 
-func _process(_delta: float) -> void:
-	if start_attack_var: start_attack()
-	global_position = Globals.player_pos
-
-func start_attack() -> void:
-	start_attack_var = false
-	queue_free.call_deferred()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
-		body.hurt(my_id, 50)
+		body.die()

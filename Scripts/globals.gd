@@ -1,6 +1,6 @@
 extends Node
 
-var instrument: int = 1
+var instrument: int = 2
 
 var instruments: Array[PackedScene] = [
 	preload("uid://cmlr5xmnev6ed"), # Bullet

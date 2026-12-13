@@ -6,6 +6,7 @@
 size = Vector2(2000, 100)
 
 [node name="Guitar" type="Area2D" unique_id=2124570495]
+scale = Vector2(4, 4)
 script = ExtResource("1_41foy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1109337009]
