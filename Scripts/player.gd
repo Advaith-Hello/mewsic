@@ -70,6 +70,9 @@ func _physics_process(delta: float) -> void:
 			attack.input_dir = move_dir
 			recoil_timer = recoil_cooldown
 			curr_speed = RECOIL_SPEED
+		if Globals.instrument == 2:
+			attack.input_dir = move_dir
+			attack.start_attack_var = true
 		get_tree().root.add_child(attack)
 
 	move_and_slide()
