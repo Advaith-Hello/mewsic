@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const PAGES = preload("uid://cdvh3smirlmek")
 
-const SPEED: float   = 100.0
+const SPEED: float   = 250.0
 const ENEMY_TOUCHING = 100.0
 
 const DISTANCE_MIN = 300.0

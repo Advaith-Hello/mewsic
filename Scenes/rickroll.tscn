@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://djjaujj8rbu27"]
+
+[ext_resource type="VideoStream" uid="uid://csgdb83vk5qkc" path="res://Assets/music/rickroll.ogv" id="1_5kbgr"]
+[ext_resource type="Script" uid="uid://7xmseqnm4m5n" path="res://Scripts/move_on.gd" id="2_5kbgr"]
+[ext_resource type="AudioStream" uid="uid://sfekl13d81p7" path="res://Assets/music/RickRoll.wav" id="3_5kbgr"]
+
+[node name="Entry" type="Node2D" unique_id=1767872300]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=923251839]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.7, 1.7)
+size_flags_horizontal = 20
+size_flags_vertical = 20
+stream = ExtResource("1_5kbgr")
+autoplay = true
+loop = true
+script = ExtResource("2_5kbgr")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1984846056]
+stream = ExtResource("3_5kbgr")
+autoplay = true

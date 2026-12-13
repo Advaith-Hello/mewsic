@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Mewsic7"
-run/main_scene="uid://oansalal8ap"
+run/main_scene="uid://cnfoaft6bbxsv"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

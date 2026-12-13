@@ -105,18 +105,18 @@ label_settings = SubResource("LabelSettings_2m5a4")
 script = ExtResource("4_jjvhh")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=589893503]
-offset_left = 421.0
-offset_top = 6.0
-offset_right = 1148.0
-offset_bottom = 42.0
+offset_left = 417.0
+offset_top = 8.0
+offset_right = 1144.0
+offset_bottom = 44.0
 color = Color(0.06879827, 0.06879828, 0.06879828, 1)
 
 [node name="C11" type="ColorRect" parent="CanvasLayer" unique_id=815650455]
 material = SubResource("ShaderMaterial_344ge")
-offset_left = 427.0
-offset_top = 12.0
-offset_right = 1142.0
-offset_bottom = 36.0
+offset_left = 423.0
+offset_top = 14.0
+offset_right = 1138.0
+offset_bottom = 38.0
 script = ExtResource("8_344ge")
 
 [node name="Label" type="Label" parent="CanvasLayer/C11" unique_id=1009147530]
@@ -150,4 +150,6 @@ rotation = 1.5707964
 shape = SubResource("RectangleShape2D_344ge")
 
 [node name="GameMusic" type="AudioStreamPlayer2D" parent="." unique_id=47228756]
+position = Vector2(1, -12)
 stream = ExtResource("12_6iyac")
+parameters/looping = true

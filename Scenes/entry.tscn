@@ -1,12 +1,21 @@
 [gd_scene format=3 uid="uid://cnfoaft6bbxsv"]
 
+[ext_resource type="VideoStream" uid="uid://olancg6x5som" path="res://Assets/music/peak_anime.ogv" id="1_oodbi"]
 [ext_resource type="Script" uid="uid://7xmseqnm4m5n" path="res://Scripts/move_on.gd" id="1_xsdkm"]
 
 [node name="Entry" type="Node2D" unique_id=1767872300]
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=923251839]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_right = 1152.0
 offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.7, 1.7)
 size_flags_horizontal = 20
 size_flags_vertical = 20
+stream = ExtResource("1_oodbi")
+autoplay = true
 script = ExtResource("1_xsdkm")

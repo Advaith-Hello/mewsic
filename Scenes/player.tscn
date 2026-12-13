@@ -52,6 +52,13 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="Curve" id="Curve_6iyac"]
+_data = [Vector2(0.0051546395, 1), 0.0, 0.0, 0, 0, Vector2(0.9948454, 0.011235952), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fdnlq"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1490714816 groups=["player"]]
 z_index = 1
 collision_mask = 3
@@ -80,3 +87,14 @@ offset_right = 4096.0
 offset_bottom = 2048.0
 color = Color(1, 0, 1, 0.09411765)
 metadata/_edit_lock_ = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1113314662]
+z_index = -1
+amount = 16
+emission_shape = 1
+emission_sphere_radius = 3.0
+gravity = Vector2(0, 0)
+scale_amount_min = 10.0
+scale_amount_max = 50.0
+scale_amount_curve = SubResource("Curve_6iyac")
+color_ramp = SubResource("Gradient_fdnlq")
